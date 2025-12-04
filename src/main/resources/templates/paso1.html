@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/stylePaso2.css}">
+</head>
+<body>
+
+<form method='post' th:action="@{/evento/comprar/paso2}" th:object="${comprarEntradaDTO}">
+
+    <fieldset>
+        <legend>EVENTOS</legend>
+        <div th:each="evento : ${eventos}">
+            <input type="radio" name="idEvento" th:value="${evento.id}" th:checked="${evento.id ne null and evento.id eq comprarEntradaDTO.idEvento}"><label th:text="${evento.nombre}"></label>
+        </div>
+        <ul th:if="${#fields.hasErrors('idEvento')}">
+            <li style="color: red;" th:each="error: ${#fields.errors()}" th:text="${error}"></li>
+        </ul>
+    </fieldset>
+
+    <label for="cantidad">Cantidad Entradas</label>
+    <input id="cantidad"  type="number" name="cantidadEntradas" placeholder="Cantidad Entradas" th:value="${comprarEntradaDTO.cantidadEntradas ?: ''}">
+
+    <ul th:if="${#fields.hasErrors('cantidadEntradas')}">
+        <li style="color: red;" th:each="error: ${#fields.errors()}" th:text="${error}"></li>
+    </ul>
+
+    <button>Continuar</button>
+
+</form>
+
+</body>
+</html>

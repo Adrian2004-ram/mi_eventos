@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div>
+
+    <p>Nº de compra: <span th:text="${comprarEntradas.id}"></span></p>
+    <p>Evento: <span th:text="${evento.nombre}"></span></p>
+    <p>Fecha/Hora: <span th:text="${comprarEntradas.fechaCompra}"></span></p>
+    <p>Lugar: <span th:text="${evento.lugar}"></span></p>
+    <p>Zona: <span th:text="${comprarEntradaDTO.zona}"></span></p>
+    <p>Entradas: <span th:text="${comprarEntradas.numeroEntradas}"></span></p>
+    <p>Importe: <span th:text="${comprarEntradas.precioTotal}"></span></p>
+
+</div>
+
+<form method="get" th:action="@{/evento/comprar/completa}">
+
+    <button type="submit">Volver al Listado de Eventos</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/stylePaso2.css}">
+</head>
+<body>
+
+<fieldset>
+    <legend>Datos del evento seleccionado</legend>
+    <div th:text="${evento.nombre}"></div>
+    <div th:text="${evento.descripcion}"></div>
+    <div th:text="${evento.fechaHora}"></div>
+    <div th:text="${evento.lugar}"></div>
+    <div th:text="${evento.precioBase} + '$ (zona general)'"></div>
+</fieldset>
+
+
+<form method="POST" th:action="@{/evento/comprar/paso3}" th:object="${comprarEntradaDTO}">
+
+    <div>
+        <input id="general" type="radio" name="zona" th:value="GENERAL" th:checked="${comprarEntradaDTO.zona eq 'GENERAL'}"><label for="general">GENERAL</label>
+        <input id="grada" type="radio" name="zona" th:value="GRADA" th:checked="${comprarEntradaDTO.zona eq 'GRADA'}"><label for="grada">GRADA</label>
+        <input id="vip" type="radio" name="zona" th:value="VIP" th:checked="${comprarEntradaDTO.zona eq 'VIP'}"><label for="vip">VIP</label>
+    </div>
+
+    <a href="/evento/comprar/paso1">
+        <button type="button">Anterior</button>
+    </a>
+
+    <button>Continuar</button>
+
+</form>
+
+</body>
+</html>

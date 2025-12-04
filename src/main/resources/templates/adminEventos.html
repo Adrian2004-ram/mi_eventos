@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Eventos</title>
+</head>
+<body>
+
+    <h1>Lista Eventos</h1>
+
+    <table border="1">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Fecha y Hora</th>
+            <th>Lugar</th>
+            <th>Precio Base</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="evento : ${eventos}">
+            <td th:text="${evento.id}"></td>
+            <td th:text="${evento.nombre}"></td>
+            <td th:text="${evento.fechaHora}"></td>
+            <td th:text="${evento.lugar}"></td>
+            <td th:text="${evento.precioBase}"></td>
+            <td>
+                <a th:href="@{'/admin/eventos/editar/' + ${evento.id}}">
+                    <button>Editar</button>
+                </a>
+                <a th:href="@{'/admin/eventos/borrar/' + ${evento.id}}">
+                    <button>Eliminar</button>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/admin/eventos/crear}">
+        <button>Crear Evento</button>
+    </a>
+
+</body>
+</html>

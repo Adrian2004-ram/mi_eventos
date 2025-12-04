@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Añadir Evento</title>
+</head>
+<body>
+
+<h1>Crear evento</h1>
+
+<form method="post" th:action="@{/admin/eventos/crear}" th:object="${eventoDTO}">
+
+    <label for="nombre">Nombre del evento:</label>
+    <input id="nombre" type="text" name="nombre" placeholder="Nombre del evento">
+    <ul th:if="${#fields.hasErrors('nombre')}">
+        <li style="color: red;" th:each="error: ${#fields.errors('nombre')}" th:text="${error}"></li>
+    </ul>
+    <br/>
+    <br/>
+    <label for="des">Descripcion: </label>
+    <input id="des" name="descripcion" type="text" placeholder="Descripcion">
+    <ul th:if="${#fields.hasErrors('descripcion')}">
+        <li style="color: red;" th:each="error: ${#fields.errors('descripcion')}" th:text="${error}"></li>
+    </ul>
+    <br/>
+    <br/>
+    <label for="fecha">Fecha y Hora: </label>
+    <input id="fecha" name="fechaHora" type="datetime-local" placeholder="Fecha">
+    <ul th:if="${#fields.hasErrors('fechaHora')}">
+        <li style="color: red;" th:each="error: ${#fields.errors('fechaHora')}" th:text="${error}"></li>
+    </ul>
+    <br/>
+    <br/>
+    <label for="lugar">Lugar: </label>
+    <input id="lugar" name="lugar" type="text" placeholder="Lugar">
+    <ul th:if="${#fields.hasErrors('lugar')}">
+        <li style="color: red;" th:each="error: ${#fields.errors('lugar')}" th:text="${error}"></li>
+    </ul>
+    <br/>
+    <br/>
+    <label for="preB">Precio Base: </label>
+    <input id="preB" name="precioBase" type="text" placeholder="Percio Base">
+    <ul th:if="${#fields.hasErrors('precioBase')}">
+        <li style="color: red;" th:each="error: ${#fields.errors('precioBase')}" th:text="${error}"></li>
+    </ul>
+    <br/>
+    <br/>
+    <label for="grada">Recargo de grada: </label>
+    <input id="grada" name="recargoGrada" type="number" placeholder="Recargo de grada">
+    <ul th:if="${#fields.hasErrors('recargoGrada')}">
+        <li style="color: red;" th:each="error: ${#fields.errors('recargoGrada')}" th:text="${error}"></li>
+    </ul>
+    <br/>
+    <br/>
+    <label for="vip">Recargo VIP: </label>
+    <input id="vip" name="recargoVip" type="number" placeholder="Recargo VIP">
+    <ul th:if="${#fields.hasErrors('recargoVip')}">
+        <li style="color: red;" th:each="error: ${#fields.errors('recargoVip')}" th:text="${error}"></li>
+    </ul>
+
+    <button>CREAR</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+fieldset {
+    border: 2px solid #4CAF50;       /* Borde verde elegante */
+    border-radius: 8px;              /* Bordes redondeados */
+    padding: 15px 20px;              /* Espaciado interno */
+    margin: 20px 0;                  /* Separación con otros elementos */
+    background-color: #f9f9f9;       /* Fondo suave */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* Sombra ligera */
+}
+
+legend {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #4CAF50;
+    padding: 0 10px;
+}
+
+fieldset div {
+    margin: 8px 0;
+    font-size: 1em;
+    color: #333;
+}
+
+fieldset span {
+    font-size: 0.9em;
+    color: #777;
+    margin-left: 5px;
+    font-style: italic;
+}

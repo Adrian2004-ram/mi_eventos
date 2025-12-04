@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    <form method="post" th:action="@{'/admin/eventos/editar/' + ${evento.id}}" th:object="${eventoDTO}">
+
+        <label>Nombre: </label>
+        <input type="text" name="nombre" placeholder="Nombre" th:value="${evento.nombre}">
+        <ul th:if="${#fields.hasErrors('nombre')}">
+            <li th:each="error: ${#fields.errors('nombre')}" th:text="${error}"></li>
+        </ul>
+        <br/>
+        <br/>
+        <label>Descripcion: </label>
+        <input type="text" name="descripcion" placeholder="Descripcion" th:value="${evento.descripcion}">
+        <br/>
+        <br/>
+        <label>Fecha y Hora: </label>
+        <input type="datetime-local" name="fechaHora" placeholder="Fecha y Hora" th:value="${evento.fechaHora}">
+        <br/>
+        <br/>
+        <label>Lugar: </label>
+        <input type="text" name="lugar" placeholder="Nombre" th:value="${evento.lugar}">
+        <br/>
+        <br/>
+        <label>Precio Base: </label>
+        <input type="number" name="precioBase" placeholder="Precio Base" th:value="${evento.precioBase}">
+        <br/>
+        <br/>
+        <label>Recargo de Grada: </label>
+        <input type="number" name="recargoGrada" placeholder="Recargo Grada" th:value="${evento.recargoGrada}">
+        <br/>
+        <br/>
+        <label>Recargo VIP: </label>
+        <input type="number" name="recargoVip" placeholder="Recargo VIP" th:value="${evento.recargoVip}">
+        <br/>
+        <br/>
+        <input type="hidden" name="id" th:value="${evento.id}">
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/stylePaso2.css}">
+</head>
+<body>
+
+<fieldset>
+    <legend>Datos del evento seleccionado</legend>
+    <div th:text="${evento.nombre}"></div>
+    <div th:text="${evento.descripcion}"></div>
+    <div th:text="${evento.fechaHora}"></div>
+    <div th:text="${evento.lugar}"></div>
+</fieldset>
+
+<div id="resumen">
+
+    <h3>Resumen de la Compra</h3>
+
+    <p th:utext="${texto}"></p>
+
+</div>
+
+
+<form method="post" th:action="@{/evento/comprar/completa}">
+
+    <h3>Datos del comprador</h3>
+
+    <label>Nombre: </label>
+    <input type="text" name="nombreComprador">
+    <ul th:if="${#fields.hasErrors('nombreComprador')}">
+        <li style="color: red;" th:each="error: ${#fields.errors()}" th:text="${error}"></li>
+    </ul>
+    <br/>
+    <br/>
+    <label>Email: </label>
+    <input type="text" name="emailComprador">
+    <ul th:if="${#fields.hasErrors('emailComprador')}">
+        <li style="color: red;" th:each="error: ${#fields.errors()}" th:text="${error}"></li>
+    </ul>
+    <br/>
+    <br/>
+
+    <a href="/evento/comprar/paso2">
+        <button type="button">Anterior</button>
+    </a>
+
+    <button type="submit">Confirmar Compra</button>
+
+</form>
+
+</body>
+</html>

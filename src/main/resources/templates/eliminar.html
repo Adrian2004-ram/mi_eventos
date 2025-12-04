@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    <form method="post" th:action="@{'/admin/eventos/borrar/' + ${evento.id}}">
+        <div style="display: flex; flex-direction:  column;">
+            <label th:text="${evento.id}"></label>
+            <label th:text="${evento.nombre}"></label>
+            <label th:text="${evento.descripcion}"></label>
+            <label th:text="${evento.fechaHora}"></label>
+            <label th:text="${evento.lugar}"></label>
+        </div>
+
+        <button type="submit">Borrar Definitivamente</button>
+
+    </form>
+
+</body>
+</html>
